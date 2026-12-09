@@ -41,6 +41,8 @@ This is best used as a smaller project card rather than a flagship case study. I
 
 ## Running locally
 
+Copy `.env.example` to `.env` and fill in the values before starting the app.
+
 ```bash
 npm install
 npm run dev
