@@ -41,7 +41,10 @@ This is best used as a smaller project card rather than a flagship case study. I
 
 ## Running locally
 
+Copy `.env.example` to `.env` and fill in the Zenoti values before running or building.
+
 ```bash
+cp .env.example .env
 npm install
 npm run dev
 ```

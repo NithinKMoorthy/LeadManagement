@@ -37,8 +37,20 @@ function SectionLogin() {
     }
     if(emailCheck && phoneCheck && firstName != '' && lastName != '' && body != '') {
       e.preventDefault();
+    // NOTE: REACT_APP_* values are inlined into the browser bundle at build time and
+    // are still visible to anyone loading the site. Follow-up: move this Zenoti token
+    // exchange to a server-side backend so the service-account credential never
+    // reaches the client.
+    const zenotiUsername = process.env.REACT_APP_ZENOTI_USERNAME;
+    const zenotiPassword = process.env.REACT_APP_ZENOTI_PASSWORD;
+    const zenotiClientId = process.env.REACT_APP_ZENOTI_CLIENT_ID;
+    if (!zenotiUsername || !zenotiPassword || !zenotiClientId) {
+      throw new Error(
+        "Missing Zenoti configuration: set REACT_APP_ZENOTI_USERNAME, REACT_APP_ZENOTI_PASSWORD and REACT_APP_ZENOTI_CLIENT_ID"
+      );
+    }
     const data =
-    "username=zdemo&password=Zenoti@2010&grant_type=password&clientid=zdemo";
+    `username=${zenotiUsername}&password=${zenotiPassword}&grant_type=password&clientid=${zenotiClientId}`;
       const dataObj = {};
       const config = {
         headers: {
